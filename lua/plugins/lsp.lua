@@ -15,6 +15,7 @@ return {
       "zig",
       "zir",
       "html",
+      "python",
     },
     dependencies = {
       "saghen/blink.cmp",
@@ -60,6 +61,11 @@ return {
             client.server_capabilities.documentRangeFormattingProvider = false
           end
 
+          -- Let Pyright handle Python hover documentation.
+          if client.name == "ruff" then
+            client.server_capabilities.hoverProvider = false
+          end
+
           local function map(lhs, rhs, desc)
             vim.keymap.set("n", lhs, rhs, { buffer = event.buf, desc = desc })
           end
@@ -88,6 +94,19 @@ return {
         },
       })
 
+      vim.lsp.config("pyright", {
+        settings = {
+          pyright = {
+            disableOrganizeImports = true,
+          },
+          python = {
+            analysis = {
+              typeCheckingMode = "basic",
+            },
+          },
+        },
+      })
+
       require("mason-lspconfig").setup({
         ensure_installed = {
           "ts_ls",
@@ -95,6 +114,8 @@ return {
           "rust_analyzer",
           "zls",
           "html",
+          "pyright",
+          "ruff",
         },
       })
 

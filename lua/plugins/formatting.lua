@@ -40,6 +40,7 @@ return {
           rust = { "rustfmt" },
           zig = { "zigfmt" },
           html = { "prettier", lsp_format = "fallback" },
+          python = { "ruff_format" },
         },
         default_format_opts = {
           lsp_format = "never",
