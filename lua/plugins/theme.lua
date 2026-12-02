@@ -8,10 +8,28 @@ return {
       style = "vivid",
       transparent = true,
       styles = {
+        comments = { italic = false, bold = false },
+        keywords = { italic = false, bold = false },
+        functions = { italic = false, bold = false },
+        variables = { italic = false, bold = false },
         sidebars = "transparent",
         floats = "dark",
       },
       on_highlights = function(highlights, colors)
+        -- Language-specific captures can override the shared syntax styles.
+        for name, highlight in pairs(highlights) do
+          if
+            type(highlight) == "table"
+            and name:sub(1, 1) == "@"
+            and not name:match("^@markup")
+          then
+            highlight.italic = false
+            highlight.bold = false
+          end
+        end
+        highlights.MatchParen.bold = false
+        highlights.DiffText.bold = false
+
         highlights.TabLineFill = { bg = "NONE" }
         highlights.WinBar = { fg = colors.base0, bg = "NONE" }
         highlights.WinBarNC = { fg = colors.base01, bg = "NONE" }
