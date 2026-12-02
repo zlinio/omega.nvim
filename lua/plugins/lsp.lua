@@ -2,7 +2,20 @@ return {
   {
     "neovim/nvim-lspconfig",
     version = "*",
-    ft = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+    ft = {
+      "javascript",
+      "javascriptreact",
+      "typescript",
+      "typescriptreact",
+      "go",
+      "gomod",
+      "gowork",
+      "gotmpl",
+      "rust",
+      "zig",
+      "zir",
+      "html",
+    },
     dependencies = {
       "saghen/blink.cmp",
     },
@@ -39,7 +52,7 @@ return {
             return
           end
 
-          -- Conform is the formatting entry point for JS/TS.
+          -- Use project formatting instead of the JS/TS language servers.
           if client.name == "ts_ls" or client.name == "eslint" then
             client.server_capabilities.documentFormattingProvider = false
             client.server_capabilities.documentRangeFormattingProvider = false
@@ -73,7 +86,14 @@ return {
         },
       })
 
-      vim.lsp.enable({ "ts_ls", "eslint" })
+      vim.lsp.enable({
+        "ts_ls",
+        "eslint",
+        "gopls",
+        "rust_analyzer",
+        "zls",
+        "html",
+      })
     end,
   },
 }

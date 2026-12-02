@@ -36,6 +36,10 @@ return {
           typescriptreact = { "prettier" },
           json = { "prettier" },
           jsonc = { "prettier" },
+          go = { "gofmt" },
+          rust = { "rustfmt" },
+          zig = { "zigfmt" },
+          html = { "prettier", lsp_format = "fallback" },
         },
         default_format_opts = {
           lsp_format = "never",
@@ -57,7 +61,6 @@ return {
 
           return {
             timeout_ms = 3000,
-            lsp_format = "never",
           }
         end,
       }
