@@ -19,6 +19,7 @@ return {
             winbar = {
               "NvimTree",
               "TelescopePrompt",
+              "toggleterm",
               "lazy",
               "help",
               "qf",
@@ -91,7 +92,7 @@ return {
             },
           },
         },
-        extensions = { "nvim-tree", "fugitive" },
+        extensions = { "nvim-tree", "fugitive", "toggleterm" },
       }
     end,
   },

@@ -24,6 +24,7 @@ return {
         { "<leader>g", group = "Git" },
         { "<leader>gh", group = "Git hunks", mode = { "n", "x" } },
         { "<leader>r", group = "Refactor" },
+        { "<leader>t", group = "Terminal" },
         { "<leader>u", group = "Toggles" },
         { "<leader>x", group = "Diagnostics" },
         { "gs", group = "Surround", mode = { "n", "x" } },
