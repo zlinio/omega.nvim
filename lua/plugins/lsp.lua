@@ -18,6 +18,8 @@ return {
     },
     dependencies = {
       "saghen/blink.cmp",
+      "mason-org/mason.nvim",
+      "mason-org/mason-lspconfig.nvim",
     },
     config = function()
       vim.diagnostic.config({
@@ -86,14 +88,18 @@ return {
         },
       })
 
-      vim.lsp.enable({
-        "ts_ls",
-        "eslint",
-        "gopls",
-        "rust_analyzer",
-        "zls",
-        "html",
+      require("mason-lspconfig").setup({
+        ensure_installed = {
+          "ts_ls",
+          "eslint",
+          "rust_analyzer",
+          "zls",
+          "html",
+        },
       })
+
+      -- Mason builds gopls from source; keep the existing prebuilt binary.
+      vim.lsp.enable("gopls")
     end,
   },
 }
