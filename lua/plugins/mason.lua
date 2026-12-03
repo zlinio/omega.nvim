@@ -8,10 +8,13 @@ return {
       {
         "<leader>m",
         "<cmd>Mason<CR>",
-        desc = "Manage language servers",
+        desc = "Manage development tools",
       },
     },
     opts = {
+      pip = {
+        install_args = { "--only-binary=:all:" },
+      },
       ui = {
         border = "rounded",
       },
