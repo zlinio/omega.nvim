@@ -34,6 +34,9 @@ return {
         highlights.WinBar = { fg = colors.base0, bg = "NONE" }
         highlights.WinBarNC = { fg = colors.base01, bg = "NONE" }
 
+        -- Use a muted theme red without overriding syntax foreground colors.
+        highlights.DapBreakpointLine = { bg = colors.red950 }
+
         -- Keep completion panels readable over the transparent editor.
         highlights.BlinkCmpMenu = { fg = colors.base0, bg = colors.base02 }
         highlights.BlinkCmpLabel = { fg = colors.base0 }

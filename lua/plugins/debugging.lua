@@ -78,6 +78,12 @@ return {
       local dap = require("dap")
       local dapui = require("dapui")
 
+      vim.fn.sign_define("DapBreakpoint", {
+        text = "●",
+        texthl = "DiagnosticError",
+        linehl = "DapBreakpointLine",
+      })
+
       dapui.setup({
         floating = {
           border = "rounded",
