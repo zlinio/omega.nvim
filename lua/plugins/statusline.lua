@@ -1,3 +1,10 @@
+local function file_label(path)
+  if vim.wo.diff and vim.w.omega_diff_label then
+    return vim.w.omega_diff_label:gsub("%%", "%%%%")
+  end
+  return path
+end
+
 local function git_context()
   if vim.fn.exists("*FugitiveResult") == 0 then
     return "Git"
@@ -63,6 +70,9 @@ return {
               "fugitive",
               "fugitiveblame",
               "git",
+              "DiffviewFiles",
+              "DiffviewFileHistory",
+              "DiffviewLog",
             },
           },
         },
@@ -79,7 +89,7 @@ return {
             },
           },
           lualine_c = {
-            { "filename", path = 1 },
+            { "filename", path = 1, fmt = file_label },
           },
           lualine_x = { "filetype" },
           lualine_y = { "progress" },
@@ -87,13 +97,16 @@ return {
         },
         inactive_sections = {
           lualine_c = {
-            { "filename", path = 1 },
+            { "filename", path = 1, fmt = file_label },
           },
         },
         tabline = {
           lualine_a = {
             {
               "buffers",
+              filetype_names = {
+                DiffviewFiles = "Source Control",
+              },
               buffers_color = {
                 active = { fg = colors.base04, bg = colors.yellow, gui = "bold" },
                 inactive = { fg = colors.base0, bg = colors.base02 },
@@ -117,6 +130,7 @@ return {
             {
               "filename",
               path = 1,
+              fmt = file_label,
               color = { fg = colors.base04, bg = colors.magenta400, gui = "bold" },
             },
           },
@@ -126,6 +140,7 @@ return {
             {
               "filename",
               path = 1,
+              fmt = file_label,
               color = { fg = colors.base0, bg = colors.base02 },
             },
           },
