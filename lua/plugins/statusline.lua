@@ -36,6 +36,26 @@ local function git_context()
   return table.concat(parts, " · "):gsub("%%", "%%%%")
 end
 
+local function diffview_context()
+  local lib = package.loaded["diffview.lib"]
+  local view = lib and lib.get_current_view()
+  if not view then
+    return "Source Control"
+  end
+
+  local context = view.adapter.ctx
+  local parts = { "Source Control", vim.fs.basename(context.toplevel) }
+  local ok, lines = pcall(vim.fn.readfile, context.dir .. "/HEAD", "", 1)
+  if ok and lines[1] then
+    local branch = lines[1]:match("^ref: refs/heads/(.+)$") or lines[1]:sub(1, 7)
+    if branch ~= "" then
+      table.insert(parts, branch)
+    end
+  end
+
+  return table.concat(parts, " · "):gsub("%%", "%%%%")
+end
+
 return {
   {
     "nvim-lualine/lualine.nvim",
@@ -105,6 +125,7 @@ return {
             {
               "buffers",
               filetype_names = {
+                fugitive = "Git",
                 DiffviewFiles = "Source Control",
               },
               buffers_color = {
@@ -158,6 +179,15 @@ return {
             inactive_sections = {
               lualine_c = { git_context },
               lualine_z = { "location" },
+            },
+          },
+          {
+            filetypes = { "DiffviewFiles" },
+            sections = {
+              lualine_c = { diffview_context },
+            },
+            inactive_sections = {
+              lualine_c = { diffview_context },
             },
           },
           "toggleterm",
