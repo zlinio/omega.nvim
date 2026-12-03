@@ -59,6 +59,11 @@ return {
       fuzzy = {
         implementation = "lua",
       },
+      cmdline = {
+        completion = {
+          menu = { auto_show = false },
+        },
+      },
       sources = {
         default = { "lsp", "path", "snippets", "buffer" },
         providers = {
@@ -74,6 +79,19 @@ return {
       },
       completion = {
         menu = {
+          -- Keep prose and auxiliary inputs quiet; manual completion still works.
+          auto_show = function(ctx)
+            local buffer = vim.bo[ctx.bufnr]
+            return buffer.buftype == ""
+              and buffer.modifiable
+              and not vim.tbl_contains({
+                "",
+                "text",
+                "markdown",
+                "gitcommit",
+                "gitrebase",
+              }, buffer.filetype)
+          end,
           border = "rounded",
           winblend = 0,
           min_width = 28,
