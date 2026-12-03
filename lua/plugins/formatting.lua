@@ -24,22 +24,31 @@ return {
       },
     },
     opts = function()
-      local find_prettier = require("conform.util").find_executable({
+      local util = require("conform.util")
+      local find_oxfmt = util.find_executable({
+        "node_modules/.bin/oxfmt",
+      }, "oxfmt")
+      local find_prettier = util.find_executable({
         "node_modules/.bin/prettier",
       }, "prettier")
 
       return {
         formatters_by_ft = {
-          javascript = { "prettier" },
-          javascriptreact = { "prettier" },
-          typescript = { "prettier" },
-          typescriptreact = { "prettier" },
-          json = { "prettier" },
-          jsonc = { "prettier" },
+          javascript = { "oxfmt", "prettier", stop_after_first = true },
+          javascriptreact = { "oxfmt", "prettier", stop_after_first = true },
+          typescript = { "oxfmt", "prettier", stop_after_first = true },
+          typescriptreact = { "oxfmt", "prettier", stop_after_first = true },
+          json = { "oxfmt", "prettier", stop_after_first = true },
+          jsonc = { "oxfmt", "prettier", stop_after_first = true },
           go = { "gofmt" },
           rust = { "rustfmt" },
           zig = { "zigfmt" },
-          html = { "prettier", lsp_format = "fallback" },
+          html = {
+            "oxfmt",
+            "prettier",
+            stop_after_first = true,
+            lsp_format = "fallback",
+          },
           python = { "ruff_format" },
         },
         default_format_opts = {
@@ -47,8 +56,16 @@ return {
           timeout_ms = 3000,
         },
         formatters = {
+          -- Use the project's installations so formatting follows its toolchain.
+          oxfmt = {
+            command = find_oxfmt,
+            args = { "--stdin-filepath", "$FILENAME" },
+            cwd = util.root_file({ ".oxfmtrc.json", ".oxfmtrc.jsonc", "package.json" }),
+            condition = function(self, ctx)
+              return find_oxfmt(self, ctx) ~= "oxfmt"
+            end,
+          },
           prettier = {
-            -- Use the project's installation; never fall back to a global formatter.
             command = find_prettier,
             condition = function(self, ctx)
               return find_prettier(self, ctx) ~= "prettier"
