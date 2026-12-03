@@ -1,8 +1,6 @@
 return {
-  {
-    "windwp/nvim-autopairs",
-    event = "InsertEnter",
-    build = false,
-    opts = {},
-  },
+  "windwp/nvim-autopairs",
+  event = "InsertEnter",
+  build = false,
+  opts = {},
 }

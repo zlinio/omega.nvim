@@ -21,6 +21,12 @@ require("lazy").setup({
   spec = {
     { import = "plugins" },
   },
+  ui = {
+    icons = {
+      loaded = "● ",
+      not_loaded = "○ ",
+    },
+  },
   install = {
     colorscheme = { "solarized-osaka", "habamax" },
   },
